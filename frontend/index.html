@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система бронирования</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" id="app">
+        
+        <div id="login-section" class="card">
+            <h2>Вход в систему</h2>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Логин" required>
+                <input type="password" id="password" placeholder="Пароль" required>
+                <button type="submit">Войти</button>
+                <p id="login-error" class="error-msg"></p>
+                <p class="toggle-link">Нет аккаунта? <a href="#" id="show-register">Зарегистрироваться</a></p>
+            </form>
+        </div>
+
+        <div id="register-section" class="card hidden">
+            <h2>Регистрация</h2>
+            <form id="register-form">
+                <input type="text" id="reg-username" placeholder="Логин" required>
+                <input type="email" id="reg-email" placeholder="Email" required>
+                <input type="password" id="reg-password" placeholder="Пароль" required>
+                <button type="submit">Зарегистрироваться</button>
+                <p id="register-error" class="error-msg"></p>
+                <p class="toggle-link">Уже есть аккаунт? <a href="#" id="show-login">Войти</a></p>
+            </form>
+        </div>
+
+        <div id="dashboard-section" class="dashboard hidden">
+            <header class="dashboard-header">
+                <h2 id="welcome-msg">Панель управления</h2>
+                <div class="header-buttons">
+                    <button id="show-catalog-btn" class="nav-btn active">Каталог</button>
+                    <button id="show-bookings-btn" class="nav-btn">Мои Бронирования</button>
+                    <button id="logout-btn" class="logout-btn">Выйти</button>
+                </div>
+            </header>
+
+            <main id="catalog-tab" class="tab-content">
+                <div class="filter-bar">
+                    <input type="text" id="search-input" placeholder="Поиск объекта по названию...">
+                    <div id="category-filters" class="category-filters">
+                        <button class="filter-btn active" data-category="all">Все</button>
+                    </div>
+                </div>
+
+                <div id="resources-grid" class="resources-grid">
+                </div>
+            </main>
+
+            <main id="bookings-tab" class="tab-content hidden">
+                <h3>Ваши заявки на бронирование</h3>
+                <div id="my-bookings-list">
+                </div>
+            </main>
+        </div>
+
+    </div>
+
+    <div id="booking-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-modal" id="close-modal-btn">&times;</span>
+                <h3>Оформление заявки</h3>
+                <h4 id="modal-resource-name" style="color: var(--primary-color); margin-top: 0;">Название объекта</h4>
+                
+                <form id="booking-form">
+                    <input type="hidden" id="modal-resource-id">
+                    
+                    <label for="booking-date">Дата бронирования:</label>
+                    <input type="date" id="booking-date" required>
+                    
+                    <div style="display: flex; gap: 10px;">
+                        <div style="flex: 1;">
+                            <label for="booking-start">Время начала:</label>
+                            <input type="time" id="booking-start" required>
+                        </div>
+                        <div style="flex: 1;">
+                            <label for="booking-end">Время окончания:</label>
+                            <input type="time" id="booking-end" required>
+                        </div>
+                    </div>
+                    
+                    <label for="booking-comment">Комментарий к заявке:</label>
+                    <textarea id="booking-comment" rows="3" placeholder="Укажите цель бронирования..."></textarea>
+                    
+                    <button type="submit" class="submit-booking-btn">Отправить заявку</button>
+                    <p id="booking-error" class="error-msg" style="margin-top: 15px;"></p>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
